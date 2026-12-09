@@ -73,17 +73,19 @@ const ProductDetailPage = () => {
                     <GlowButton variant="primary" onClick={() => navigate('/contact')}>
                       Request a Demo
                     </GlowButton>
-                    <GlowButton
-                      variant="secondary"
-                      href="https://lms-demo-silk-pi.vercel.app/dashboard"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                        Explore the Platform
-                        <ArrowRight className="h-4 w-4 shrink-0" />
-                      </span>
-                    </GlowButton>
+                    {product.id === 'ai-learning-management-system' && (
+                      <GlowButton
+                        variant="secondary"
+                        href="https://lms-demo-silk-pi.vercel.app/dashboard"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                          Explore the Platform
+                          <ArrowRight className="h-4 w-4 shrink-0" />
+                        </span>
+                      </GlowButton>
+                    )}
                   </div>
                 </ScrollRevealAnimation>
 

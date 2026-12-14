@@ -103,7 +103,7 @@ const LmsLandingPage = () => {
                 <span className="rounded-xl glass-button p-3"><ProductIcon className="h-6 w-6" /></span>
                 {product.heroEyebrow}
               </div>
-              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-7xl">
                 {product.title}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl">

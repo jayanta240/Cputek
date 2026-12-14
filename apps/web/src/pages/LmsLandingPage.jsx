@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
-import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import ScrollRevealAnimation from '@/components/ScrollRevealAnimation.jsx';
 import GlowButton from '@/components/GlowButton.jsx';
@@ -80,35 +79,41 @@ const LmsLandingPage = () => {
         <meta name="description" content={product.description} />
         <meta name="robots" content="index,follow" />
       </Helmet>
-      <Header />
-
-      <main className="flex-grow pt-28">
-        <section className="relative overflow-hidden py-8 md:py-14">
+      <main className="flex-grow">
+        <section className="relative overflow-hidden py-4 md:py-6">
           <div className="pointer-events-none absolute -left-36 top-8 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />
           <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-sky-400/10 blur-[120px]" />
-          <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 sm:px-6 lg:min-h-[calc(100vh-2rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8">
             <ScrollRevealAnimation>
-              <Link to="/" className="mb-10 inline-flex items-center gap-2 rounded-full glass-button px-4 py-2 text-sm text-muted-foreground hover:text-primary smooth-transition">
+              <Link to="/" className="mb-5 inline-flex items-center gap-2 rounded-full glass-button px-4 py-2 text-sm text-muted-foreground hover:text-primary smooth-transition">
                 <ArrowLeft className="h-4 w-4" />
                 CPUTEK Home
               </Link>
-              <div className="mb-6 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              <div className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
                 <span className="rounded-xl glass-button p-3"><ProductIcon className="h-6 w-6" /></span>
                 {product.heroEyebrow}
               </div>
-              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-7xl">
+              <h1 className="max-w-3xl text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 {product.title}
               </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
+              <p className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl">
                 {product.description}
               </p>
+              <div className="mt-7">
+                <GlowButton variant="secondary" href="https://lms-demo-silk-pi.vercel.app/dashboard" target="_blank" rel="noopener noreferrer">
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                    Explore the Platform
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </span>
+                </GlowButton>
+              </div>
             </ScrollRevealAnimation>
 
             <ScrollRevealAnimation direction="right">
-              <div id="lms-enquiry" className="glass-base rounded-3xl p-6 sm:p-8 lg:p-10">
-                <h2 className="mb-7 text-3xl font-bold text-foreground sm:text-4xl">Send us a message</h2>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div id="lms-enquiry" className="glass-base rounded-3xl p-5 sm:p-6 lg:p-7">
+                <h2 className="mb-5 text-2xl font-bold leading-tight text-foreground sm:text-3xl">Submit Your Queries, and We'll Get Back to You Shortly</h2>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="lms-name" className="mb-2 block font-medium text-foreground">Name *</label>
                       <input id="lms-name" name="name" type="text" value={formData.name} onChange={handleChange} required autoComplete="name" className="w-full rounded-xl glass-button px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary smooth-transition" placeholder="Your name" />
@@ -130,10 +135,10 @@ const LmsLandingPage = () => {
                   </div>
                   <div>
                     <label htmlFor="lms-message" className="mb-2 block font-medium text-foreground">Message *</label>
-                    <textarea id="lms-message" name="message" value={formData.message} onChange={handleChange} required rows={5} className="w-full resize-y rounded-xl glass-button px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary smooth-transition" placeholder="Tell us about your learning and training requirements..." />
+                    <textarea id="lms-message" name="message" value={formData.message} onChange={handleChange} required rows={3} className="w-full resize-y rounded-xl glass-button px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary smooth-transition" placeholder="Tell us about your learning and training requirements..." />
                   </div>
                   <GlowButton type="submit" disabled={isSubmitting} className="w-full">
-                    {isSubmitting ? 'Sending...' : isSent ? 'Sent' : 'Send Message'}
+                    {isSubmitting ? 'Submitting...' : isSent ? 'Request sent' : 'Request demo'}
                   </GlowButton>
                 </form>
               </div>

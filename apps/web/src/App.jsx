@@ -9,6 +9,7 @@ import ServiceDetailPage from './pages/ServiceDetailPage';
 import ServicesPage from './pages/ServicesPage';
 import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
+import LmsLandingPage from './pages/LmsLandingPage';
 import HRServiceDetailPage from './pages/HRServiceDetailPage.jsx';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
@@ -57,6 +58,7 @@ const AnimatedRoutes = () => {
         <Route path="/about" element={<PageWrapper><AboutPage /></PageWrapper>} />
         <Route path="/products" element={<PageWrapper><ProductsPage /></PageWrapper>} />
         <Route path="/products/:productId" element={<PageWrapper><ProductDetailPage /></PageWrapper>} />
+        <Route path="/lms-landing" element={<PageWrapper><LmsLandingPage /></PageWrapper>} />
         <Route path="/services" element={<PageWrapper><ServicesPage /></PageWrapper>} />
         {/* <Route path="/services/hr/:slug" element={<PageWrapper><HRServiceDetailPage /></PageWrapper>} /> */}
         <Route path="/services/:serviceId" element={<PageWrapper><ServiceDetailPage /></PageWrapper>} />

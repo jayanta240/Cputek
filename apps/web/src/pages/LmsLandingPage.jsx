@@ -79,6 +79,18 @@ const LmsLandingPage = () => {
         <meta name="description" content={product.description} />
         <meta name="robots" content="index,follow" />
       </Helmet>
+      <header className="relative z-20 w-full border-b border-white/10 bg-[#111111]">
+        <div className="mx-auto flex h-20 max-w-[1400px] items-center px-4 sm:px-6 lg:px-8">
+          <Link to="/" aria-label="CPUTEK home" className="inline-flex flex-shrink-0 items-center">
+            <img
+              src="/images/cputek-logo.jpg"
+              alt="CPUTEK"
+              className="h-10 w-auto md:h-12"
+            />
+          </Link>
+        </div>
+      </header>
+
       <main className="flex-grow">
         <section className="relative overflow-hidden py-4 md:py-6">
           <div className="pointer-events-none absolute -left-36 top-8 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />

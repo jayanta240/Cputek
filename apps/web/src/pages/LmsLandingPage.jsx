@@ -97,13 +97,13 @@ const LmsLandingPage = () => {
           <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-sky-400/10 blur-[120px]" />
           <div className="relative mx-auto grid max-w-7xl items-start gap-7 px-4 sm:px-6 lg:min-h-[calc(100vh-2rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8">
             <ScrollRevealAnimation>
-              <div className="lg:-translate-y-10 lg:translate-x-3">
+              <div className="lg:translate-x-3">
               
               <div className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
                 <span className="rounded-xl glass-button p-3"><ProductIcon className="h-6 w-6" /></span>
                 {product.heroEyebrow}
               </div>
-              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-7xl">
+              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 {product.title}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl">

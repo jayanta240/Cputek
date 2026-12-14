@@ -95,8 +95,9 @@ const LmsLandingPage = () => {
         <section className="relative overflow-hidden py-4 md:py-6">
           <div className="pointer-events-none absolute -left-36 top-8 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />
           <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-sky-400/10 blur-[120px]" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 sm:px-6 lg:min-h-[calc(100vh-2rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8">
+          <div className="relative mx-auto grid max-w-7xl items-start gap-7 px-4 sm:px-6 lg:min-h-[calc(100vh-2rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8">
             <ScrollRevealAnimation>
+              <div className="lg:-translate-y-10">
               <Link to="/" className="mb-5 inline-flex items-center gap-2 rounded-full glass-button px-4 py-2 text-sm text-muted-foreground hover:text-primary smooth-transition">
                 <ArrowLeft className="h-4 w-4" />
                 CPUTEK Home
@@ -105,7 +106,7 @@ const LmsLandingPage = () => {
                 <span className="rounded-xl glass-button p-3"><ProductIcon className="h-6 w-6" /></span>
                 {product.heroEyebrow}
               </div>
-              <h1 className="max-w-3xl text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-7xl">
                 {product.title}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground md:text-xl">
@@ -118,6 +119,7 @@ const LmsLandingPage = () => {
                     <ArrowRight className="h-4 w-4 shrink-0" />
                   </span>
                 </GlowButton>
+              </div>
               </div>
             </ScrollRevealAnimation>
 

@@ -97,11 +97,8 @@ const LmsLandingPage = () => {
           <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-sky-400/10 blur-[120px]" />
           <div className="relative mx-auto grid max-w-7xl items-start gap-7 px-4 sm:px-6 lg:min-h-[calc(100vh-2rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8">
             <ScrollRevealAnimation>
-              <div className="lg:-translate-y-10">
-              <Link to="/" className="mb-5 inline-flex items-center gap-2 rounded-full glass-button px-4 py-2 text-sm text-muted-foreground hover:text-primary smooth-transition">
-                <ArrowLeft className="h-4 w-4" />
-                CPUTEK Home
-              </Link>
+              <div className="lg:-translate-y-10 lg:translate-x-3">
+              
               <div className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
                 <span className="rounded-xl glass-button p-3"><ProductIcon className="h-6 w-6" /></span>
                 {product.heroEyebrow}
@@ -123,7 +120,7 @@ const LmsLandingPage = () => {
               </div>
             </ScrollRevealAnimation>
 
-            <ScrollRevealAnimation direction="right">
+            <ScrollRevealAnimation direction="right" className="lg:translate-y-3">
               <div id="lms-enquiry" className="glass-base rounded-3xl p-5 sm:p-6 lg:p-7">
                 <h2 className="mb-5 text-2xl font-bold leading-tight text-foreground sm:text-3xl">Submit Your Queries, and We'll Get Back to You Shortly</h2>
                 <form onSubmit={handleSubmit} className="space-y-4">

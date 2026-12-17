@@ -3,6 +3,7 @@ import healthCheck from "./health-check.js";
 import contactRoutes from "./contact.js";
 import authRoutes from "./auth.js";
 import blogRoutes from "./blogs.js";
+import assistantRoutes from "./assistant.js";
 
 export default function routes() {
     const router = Router();
@@ -12,6 +13,7 @@ export default function routes() {
     router.use("/contact", contactRoutes);
     router.use("/auth", authRoutes);
     router.use("/blogs", blogRoutes);
+    router.use("/assistant", assistantRoutes);
 
     return router;
 }

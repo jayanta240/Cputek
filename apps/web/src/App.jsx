@@ -3,6 +3,7 @@ import { Route, Routes, BrowserRouter as Router, useLocation } from 'react-route
 import { Toaster } from '@/components/ui/sonner';
 import { AnimatePresence, motion } from 'framer-motion';
 import ScrollToTop from './components/ScrollToTop';
+import FloatingAssistant from './components/FloatingAssistant';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
@@ -36,10 +37,9 @@ const PageWrapper = ({ children }) => {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
-  
+
   useEffect(() => {
     try {
-      // Trigger Apollo page view tracking on route change
       if (typeof window.apolloTracking === 'function') {
         window.apolloTracking('trackPageView', { path: location.pathname });
       } else if (window.apolloTracking && typeof window.apolloTracking.track === 'function') {
@@ -60,45 +60,15 @@ const AnimatedRoutes = () => {
         <Route path="/products/:productId" element={<PageWrapper><ProductDetailPage /></PageWrapper>} />
         <Route path="/lms-landing" element={<PageWrapper><LmsLandingPage /></PageWrapper>} />
         <Route path="/services" element={<PageWrapper><ServicesPage /></PageWrapper>} />
-        {/* <Route path="/services/hr/:slug" element={<PageWrapper><HRServiceDetailPage /></PageWrapper>} /> */}
         <Route path="/services/:serviceId" element={<PageWrapper><ServiceDetailPage /></PageWrapper>} />
         <Route path="/careers" element={<PageWrapper><CareersPage /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper><ContactPage /></PageWrapper>} />
         <Route path="/admin/login" element={<Login />} />
-        <Route
-  path="/blogs"
-  element={
-    <PageWrapper>
-      <BlogsPage />
-    </PageWrapper>
-  }
-/>
-
-<Route
-  path="/industries/:industryId"
-  element={<IndustryDetailPage />}
-/>
-<Route
-  path="/blogs/:slug"
-  element={
-    <PageWrapper>
-      <BlogDetailPage />
-    </PageWrapper>
-  }
-/>
-<Route
-  path="/admin"
-  element={
-    <ProtectedRoute>
-      <PageWrapper>
-        <AdminDashboard />
-      </PageWrapper>
-    </ProtectedRoute>
-  }
-/>
-        {/* Catch-all route for 404s */}
+        <Route path="/blogs" element={<PageWrapper><BlogsPage /></PageWrapper>} />
+        <Route path="/industries/:industryId" element={<IndustryDetailPage />} />
+        <Route path="/blogs/:slug" element={<PageWrapper><BlogDetailPage /></PageWrapper>} />
+        <Route path="/admin" element={<ProtectedRoute><PageWrapper><AdminDashboard /></PageWrapper></ProtectedRoute>} />
         <Route path="*" element={<PageWrapper><HomePage /></PageWrapper>} />
-        
       </Routes>
     </AnimatePresence>
   );
@@ -110,6 +80,7 @@ function App() {
       <ScrollToTop />
       <Toaster position="top-right" theme="dark" />
       <AnimatedRoutes />
+      <FloatingAssistant />
     </Router>
   );
 }

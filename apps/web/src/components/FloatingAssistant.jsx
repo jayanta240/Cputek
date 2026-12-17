@@ -13,6 +13,98 @@ const INITIAL_MESSAGE = {
   content: "Hi! I'm the CPUTEK website assistant. Ask me about our products, services, or company.",
 };
 
+
+const renderInlineMarkdown = (text, keyPrefix) => {
+  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g).filter(Boolean);
+
+  return tokens.map((token, index) => {
+    const key = `${keyPrefix}-${index}`;
+    if (token.startsWith("**") && token.endsWith("**")) {
+      return <strong key={key} className="font-semibold text-white">{token.slice(2, -2)}</strong>;
+    }
+
+    const linkMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (linkMatch) {
+      return (
+        <a
+          key={key}
+          href={linkMatch[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-yellow-300 underline decoration-yellow-300/50 underline-offset-2 hover:text-yellow-200"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
+
+    return token;
+  });
+};
+
+const AssistantMarkdown = ({ content }) => {
+  const lines = content.split("\n");
+  const blocks = [];
+  let paragraph = [];
+  let list = [];
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    blocks.push({ type: "paragraph", text: paragraph.join(" ") });
+    paragraph = [];
+  };
+
+  const flushList = () => {
+    if (!list.length) return;
+    blocks.push({ type: "list", items: list });
+    list = [];
+  };
+
+  lines.forEach((rawLine) => {
+    const line = rawLine.trim();
+    const bullet = line.match(/^[-*]\s+(.+)/);
+    const heading = line.match(/^#{1,3}\s+(.+)/);
+
+    if (!line) {
+      flushParagraph();
+      flushList();
+    } else if (bullet) {
+      flushParagraph();
+      list.push(bullet[1]);
+    } else if (heading) {
+      flushParagraph();
+      flushList();
+      blocks.push({ type: "heading", text: heading[1] });
+    } else {
+      flushList();
+      paragraph.push(line);
+    }
+  });
+
+  flushParagraph();
+  flushList();
+
+  return (
+    <div className="space-y-3">
+      {blocks.map((block, index) => {
+        if (block.type === "heading") {
+          return <h3 key={index} className="pt-1 text-sm font-bold text-white">{renderInlineMarkdown(block.text, `h-${index}`)}</h3>;
+        }
+        if (block.type === "list") {
+          return (
+            <ul key={index} className="list-disc space-y-2 pl-5 marker:text-yellow-400">
+              {block.items.map((item, itemIndex) => (
+                <li key={itemIndex} className="pl-1">{renderInlineMarkdown(item, `l-${index}-${itemIndex}`)}</li>
+              ))}
+            </ul>
+          );
+        }
+        return <p key={index}>{renderInlineMarkdown(block.text, `p-${index}`)}</p>;
+      })}
+    </div>
+  );
+};
+
 const FloatingAssistant = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -102,7 +194,7 @@ const FloatingAssistant = () => {
                       : "rounded-bl-md border border-white/10 bg-[#202020] text-white/90"
                   }`}
                 >
-                  {message.content}
+                  {message.role === "assistant" ? <AssistantMarkdown content={message.content} /> : message.content}
                 </div>
               </div>
             ))}

@@ -66,7 +66,7 @@ const FloatingAssistant = () => {
     <div className="fixed bottom-5 right-5 z-[100] font-sans">
       {open && (
         <section
-          className="mb-3 flex h-[min( min(680px, calc(100dvh-110px)), 620px)] w-[min( min(390px, calc(100vw-32px)), 390px)] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#111111] shadow-[0_18px_70px_rgba(0,0,0,0.55)]"
+          className="mb-3 flex h-[min(680px,calc(100dvh-110px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#111111] shadow-[0_18px_70px_rgba(0,0,0,0.55)]"
           aria-label="CPUTEK AI assistant"
         >
           <header className="flex items-center justify-between border-b border-white/10 bg-[#191919] px-4 py-3">

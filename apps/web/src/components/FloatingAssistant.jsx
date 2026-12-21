@@ -15,96 +15,87 @@ const INITIAL_MESSAGE = {
 
 
 const renderInlineMarkdown = (text, keyPrefix) => {
-  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g).filter(Boolean);
+  const pattern = /(\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*|https?:\/\/[^\s<]+)/g;
+  const tokens = text.split(pattern).filter(Boolean);
 
   return tokens.map((token, index) => {
-    const key = `${keyPrefix}-${index}`;
-    if (token.startsWith("**") && token.endsWith("**")) {
-      return <strong key={key} className="font-semibold text-white">{token.slice(2, -2)}</strong>;
+    const key = keyPrefix + "-" + index;
+    const markdownLink = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (markdownLink) {
+      return <a key={key} href={markdownLink[2]} target="_blank" rel="noopener noreferrer" className="font-medium text-yellow-300 underline decoration-yellow-300/50 underline-offset-2 hover:text-yellow-200 break-all">{markdownLink[1]}</a>;
     }
-
-    const linkMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
-    if (linkMatch) {
-      return (
-        <a
-          key={key}
-          href={linkMatch[2]}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-yellow-300 underline decoration-yellow-300/50 underline-offset-2 hover:text-yellow-200"
-        >
-          {linkMatch[1]}
-        </a>
-      );
+    if (/^https?:\/\//i.test(token)) {
+      const cleanUrl = token.replace(/[.,!?;:]+$/, "");
+      const trailing = token.slice(cleanUrl.length);
+      return <React.Fragment key={key}><a href={cleanUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-yellow-300 underline decoration-yellow-300/50 underline-offset-2 hover:text-yellow-200 break-all">{cleanUrl}</a>{trailing}</React.Fragment>;
     }
-
+    if (token.startsWith("**") && token.endsWith("**")) return <strong key={key} className="font-semibold text-white">{token.slice(2, -2)}</strong>;
+    if (token.startsWith("`") && token.endsWith("`")) return <code key={key} className="rounded bg-white/10 px-1.5 py-0.5 text-[0.9em] text-yellow-100">{token.slice(1, -1)}</code>;
+    if (token.startsWith("*") && token.endsWith("*")) return <em key={key}>{token.slice(1, -1)}</em>;
     return token;
   });
 };
 
 const AssistantMarkdown = ({ content }) => {
-  const lines = content.split("\n");
+  const lines = content.split(/\r?\n/);
   const blocks = [];
   let paragraph = [];
   let list = [];
+  let listType = null;
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
     blocks.push({ type: "paragraph", text: paragraph.join(" ") });
     paragraph = [];
   };
-
   const flushList = () => {
     if (!list.length) return;
-    blocks.push({ type: "list", items: list });
+    blocks.push({ type: listType || "ul", items: list });
     list = [];
+    listType = null;
   };
 
   lines.forEach((rawLine) => {
     const line = rawLine.trim();
     const bullet = line.match(/^[-*]\s+(.+)/);
+    const numbered = line.match(/^\d+[.)]\s+(.+)/);
     const heading = line.match(/^#{1,3}\s+(.+)/);
-
+    const quote = line.match(/^>\s?(.+)/);
     if (!line) {
       flushParagraph();
       flushList();
-    } else if (bullet) {
+    } else if (bullet || numbered) {
       flushParagraph();
-      list.push(bullet[1]);
-    } else if (heading) {
+      const nextType = numbered ? "ol" : "ul";
+      if (listType && listType !== nextType) flushList();
+      listType = nextType;
+      list.push((bullet || numbered)[1]);
+    } else if (heading || quote) {
       flushParagraph();
       flushList();
-      blocks.push({ type: "heading", text: heading[1] });
+      blocks.push({ type: heading ? "heading" : "quote", text: (heading || quote)[1] });
     } else {
       flushList();
       paragraph.push(line);
     }
   });
-
   flushParagraph();
   flushList();
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 break-words">
       {blocks.map((block, index) => {
-        if (block.type === "heading") {
-          return <h3 key={index} className="pt-1 text-sm font-bold text-white">{renderInlineMarkdown(block.text, `h-${index}`)}</h3>;
+        if (block.type === "heading") return <h3 key={index} className="pt-1 text-sm font-bold text-white">{renderInlineMarkdown(block.text, "h-" + index)}</h3>;
+        if (block.type === "quote") return <blockquote key={index} className="border-l-2 border-yellow-400/70 pl-3 text-white/75">{renderInlineMarkdown(block.text, "q-" + index)}</blockquote>;
+        if (block.type === "ul" || block.type === "ol") {
+          const ListTag = block.type;
+          return <ListTag key={index} className={(block.type === "ul" ? "list-disc" : "list-decimal") + " space-y-2 pl-5 marker:text-yellow-400"}>{block.items.map((item, itemIndex) => <li key={itemIndex} className="pl-1">{renderInlineMarkdown(item, "l-" + index + "-" + itemIndex)}</li>)}</ListTag>;
         }
-        if (block.type === "list") {
-          return (
-            <ul key={index} className="list-disc space-y-2 pl-5 marker:text-yellow-400">
-              {block.items.map((item, itemIndex) => (
-                <li key={itemIndex} className="pl-1">{renderInlineMarkdown(item, `l-${index}-${itemIndex}`)}</li>
-              ))}
-            </ul>
-          );
-        }
-        return <p key={index}>{renderInlineMarkdown(block.text, `p-${index}`)}</p>;
+        return <p key={index}>{renderInlineMarkdown(block.text, "p-" + index)}</p>;
       })}
     </div>
   );
 };
-
 const FloatingAssistant = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");

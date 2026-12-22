@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Play, Sparkles, X } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import ScrollRevealAnimation from '@/components/ScrollRevealAnimation.jsx';
@@ -12,6 +12,7 @@ import { productsData } from '@/data/products.js';
 const ProductDetailPage = () => {
   const { productId } = useParams();
   const navigate = useNavigate();
+  const [isExploreVideoOpen, setIsExploreVideoOpen] = useState(false);
   const product = productsData.find((item) => item.id === productId);
 
   if (!product) {
@@ -83,6 +84,14 @@ const ProductDetailPage = () => {
                         <span className="inline-flex items-center gap-2 whitespace-nowrap">
                           Explore the Platform
                           <ArrowRight className="h-4 w-4 shrink-0" />
+                        </span>
+                      </GlowButton>
+                    )}
+                    {product.id === 'ai-knowledge-layer-for-websites' && (
+                      <GlowButton variant="secondary" onClick={() => setIsExploreVideoOpen(true)}>
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                          <Play className="h-4 w-4 shrink-0" />
+                          Explore
                         </span>
                       </GlowButton>
                     )}
@@ -308,8 +317,49 @@ const ProductDetailPage = () => {
       </main>
 
       <Footer />
+
+      {product.id === 'ai-knowledge-layer-for-websites' && isExploreVideoOpen && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Explore AI Knowledge Layer for Websites video"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setIsExploreVideoOpen(false);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setIsExploreVideoOpen(false);
+          }}
+        >
+          <div className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[#111113] shadow-2xl">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore CPUTEK</p>
+                <h2 className="mt-1 text-base font-semibold text-foreground sm:text-lg">AI Knowledge Layer for Websites</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsExploreVideoOpen(false)}
+                aria-label="Close video"
+                className="rounded-full p-2 text-muted-foreground transition hover:bg-white/10 hover:text-foreground"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <video
+              className="max-h-[75vh] w-full bg-black"
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+            >
+              <source src="https://cputek.in/videos/cputek-ai-knowledge-layer-explore%20(1).mp4" type="video/mp4" />
+              Your browser does not support HTML video.
+            </video>
+          </div>
+        </div>
+      )}
     </div>
-  );
 };
 
 export default ProductDetailPage;

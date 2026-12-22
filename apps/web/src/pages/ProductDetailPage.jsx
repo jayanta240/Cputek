@@ -360,6 +360,7 @@ const ProductDetailPage = () => {
         </div>
       )}
     </div>
+  );
 };
 
 export default ProductDetailPage;

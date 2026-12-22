@@ -353,7 +353,7 @@ const ProductDetailPage = () => {
               playsInline
               preload="metadata"
             >
-              <source src="https://cputek.in/videos/cputek-ai-knowledge-layer-explore.mp4" type="video/mp4" />
+              <source src="/videos/cputek-ai-knowledge-layer-explore.mp4" type="video/mp4" />
               Your browser does not support HTML video.
             </video>
           </div>
